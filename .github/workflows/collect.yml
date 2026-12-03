@@ -2,10 +2,12 @@ name: collect
 
 # 수집기를 GitHub Actions 에서 돌린다. 서버 비용 0원이고 실패 시 메일 알림이 온다.
 # 하루 2회(KST 00:10 / 12:10). 무료 한도(월 2000분) 안에 여유롭게 들어간다.
+# 일시 중지: DB(Supabase) 연결 실패("tenant/user ... not found")로 매 실행이 실패해 알림 메일이 반복됨.
+# DB 복구 + DATABASE_URL 시크릿 갱신 후 아래 schedule 주석을 해제해 재개한다.
 on:
-  schedule:
-    - cron: '10 15 * * *' # KST 00:10
-    - cron: '10 3 * * *'  # KST 12:10
+  # schedule:
+  #   - cron: '10 15 * * *' # KST 00:10
+  #   - cron: '10 3 * * *'  # KST 12:10
   workflow_dispatch:
 
 concurrency:
